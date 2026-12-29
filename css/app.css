@@ -103,3 +103,16 @@ table.tbl td.num, table.tbl th.num { text-align: right; font-variant-numeric: ta
   .print-area { position: absolute; left: 0; top: 0; display: block !important; }
   .print-area .pvc { width: 85.6mm; height: 54mm; max-width: none; border-radius: 0; box-shadow: none; page-break-after: always; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Food costing (owner only) */
+.cost-tabs { display: flex; gap: .3rem; overflow-x: auto; border-bottom: 2px solid #e2e8f0; }
+.cost-tabs a { flex: none; padding: .7rem .8rem; font-weight: 700; font-size: .9rem; color: #475569; min-height: 2.75rem; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; }
+.cost-tabs a:hover { color: var(--brand); } .cost-tabs a.active { color: var(--brand); border-color: var(--brand); }
+.cost-line { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem 5rem 4.5rem auto; gap: .4rem; align-items: center; }
+.cost-line > div:last-of-type { text-align: right; }
+.cost-line.promo { grid-template-columns: minmax(0, 1fr) 5rem 5rem auto; align-items: end; }
+@media (max-width: 640px) { .cost-line { grid-template-columns: 1fr 1fr auto; padding-bottom: .6rem; border-bottom: 1px solid #e2e8f0; } .cost-line > select:first-child { grid-column: 1 / -1; } .cost-line > div:last-of-type { grid-column: 1 / 3; grid-row: 3; text-align: left; }
+  .cost-line.promo > label:nth-of-type(1), .cost-line.promo > label:nth-of-type(2) { grid-row: 2; } }
+.costing .grid > * { min-width: 0; }
+.costing td.num { white-space: nowrap; }
+.cost-meter { height: .5rem; border-radius: 999px; background: #e2e8f0; overflow: hidden; } .cost-meter > div { height: 100%; border-radius: 999px; }

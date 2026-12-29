@@ -14,6 +14,7 @@ const PAGES = [
   { key: 'payments', label: 'Payments', perm: 'payment.view', mod: () => import('./pages/payments.js') },
   { key: 'dashboard', label: 'Dashboard', perm: 'dashboard.view', mod: () => import('./pages/dashboard.js') },
   { key: 'financials', label: 'Financials', perm: 'financial.view', mod: () => import('./pages/financials.js') },
+  { key: 'costing', label: 'Food Costing', perm: 'costing.owner', mod: () => import('./pages/costing.js') },
   { key: 'reports', label: 'Reports', perm: 'reports.view', mod: () => import('./pages/reports.js') },
   { key: 'review', label: 'Needs Review', perm: 'review.view', mod: () => import('./pages/review.js') },
   { key: 'branches', label: 'Branches', perm: 'branch.manage', mod: () => import('./pages/branches.js') },
@@ -176,6 +177,8 @@ export async function boot() {
   if (!data.session) { renderLogin(); return; }
   try { me = await rpc('club_me'); }
   catch (e) { renderMessage('We could not load your account', e.message); return; }
+  // Food Costing: only the designated Owner account gets a yes, and the server checks again on every single costing request.
+  if (me && me.role === 'owner' && (await rpc('cost_access').catch(() => false)) === true) me.perms = [...(me.perms || []), 'costing.owner'];
   if (!me || !me.role) { renderMessage('No access yet', 'Your login is not on the Layover Club staff list. Ask the Super Admin to add you.'); return; }
   window.removeEventListener('hashchange', route);
   window.addEventListener('hashchange', route);
