@@ -14,6 +14,7 @@ const PAGES = [
   { key: 'payments', label: 'Payments', perm: 'payment.view', mod: () => import('./pages/payments.js') },
   { key: 'dashboard', label: 'Dashboard', perm: 'dashboard.view', mod: () => import('./pages/dashboard.js') },
   { key: 'financials', label: 'Financials', perm: 'financial.view', mod: () => import('./pages/financials.js') },
+  { key: 'business', label: 'Business', perm: 'costing.owner', href: 'os/', mod: async () => { location.replace('os/'); return { render: () => h('p', { class: 'muted' }, 'Opening…') }; } },
   { key: 'costing', label: 'Food Costing', perm: 'costing.owner', mod: () => import('./pages/costing.js') },
   { key: 'reports', label: 'Reports', perm: 'reports.view', mod: () => import('./pages/reports.js') },
   { key: 'review', label: 'Needs Review', perm: 'review.view', mod: () => import('./pages/review.js') },
@@ -104,7 +105,7 @@ function layout(content) {
   const key = hashParts()[0];
   const items = visiblePages();
   const activeKey = key === 'v' ? 'verify' : (key === 'card' || key === 'renew') ? (can('member.list') ? 'members' : '') : key;
-  const link = (p, cls) => h('a', { href: '#/' + p.key, class: cls + (p.key === activeKey ? ' active' : ''), 'aria-current': p.key === activeKey ? 'page' : null }, p.label);
+  const link = (p, cls) => h('a', { href: p.href || '#/' + p.key, class: cls + (p.key === activeKey ? ' active' : ''), 'aria-current': p.key === activeKey ? 'page' : null }, p.label);
   const signOut = () => h('button', { class: 'underline text-sm', style: 'min-height:2.75rem;min-width:2.75rem;padding:0 .5rem', onclick: async () => { await sb.auth.signOut(); me = null; clearTimeout(idleTimer); location.hash = ''; boot(); } }, 'Sign out');
   const offline = h('div', { id: 'offline-bar', class: 'bg-red-700 text-white text-center text-sm font-bold p-2', role: 'alert', style: navigator.onLine === false ? '' : 'display:none' },
     'No internet. Membership checks and redemptions are paused until it is back.');
